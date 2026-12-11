@@ -1,0 +1,24 @@
+% Witnesses found per search campaign (paper.md, Section 8). Orange: GPU stochastic search; blue: CPU coset search.
+% Build: figures/build_figures.sh
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}[x=0.0345cm,y=-0.62cm,font=\small]
+  \foreach \i/\v/\c/\l/\t in {
+    0/65/orange!70/{GPU annealer, wave 1}/{65\ \ (15.08 CU)},
+    1/24/orange!70/{GPU tabu, pass 2}/{24\ \ (51.28 CU)},
+    2/9/orange!70/{GPU, frontier 164 to 200}/{9\ \ (57.64 CU)},
+    3/32/blue!55/{CPU coset, 148 to 156}/{32\ \ (not recorded)},
+    4/284/blue!55/{CPU coset scout, 164 to 200}/{284\ \ (33 min, 32 cores)},
+    5/14/blue!55/{CPU coset push, 164 to 200}/{14\ \ (plus 0.81 CU test)}}
+  {
+    \fill[\c] (0,{\i-0.38}) rectangle (\v,{\i+0.38});
+    \node[anchor=east] at (-6,\i) {\l};
+    \node[anchor=west] at ({\v+6},\i) {\t};
+  }
+  \draw[thick] (0,-0.6) -- (0,5.6);
+  \draw[thick] (0,5.6) -- (300,5.6);
+  \foreach \x in {0,100,200,300}{\draw[thick] (\x,5.6) -- (\x,5.75); \node[anchor=north] at (\x,5.8) {\x};}
+  \node[anchor=north] at (150,6.45) {witnesses found};
+\end{tikzpicture}
+\end{document}

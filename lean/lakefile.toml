@@ -1,0 +1,5 @@
+name = "WM"
+defaultTargets = ["WM"]
+
+[[lean_lib]]
+name = "WM"

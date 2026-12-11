@@ -1,0 +1,40 @@
+% W(4,3), its transpose and their product 3I (intro.md). Orange +1, blue -1, white 0; Gram matrix black on white.
+% Build: figures/build_figures.sh
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usepackage{amssymb}
+\begin{document}
+\begin{tikzpicture}[font=\Large]
+  \newcommand{\mat}[4]{% x offset, title, colouring (o/b/w/k per cell), entries
+    \foreach \c [count=\i from 0] in #3 {
+      \pgfmathtruncatemacro{\r}{int(\i/4)}\pgfmathtruncatemacro{\q}{mod(\i,4)}
+      \edef\cc{\c}
+      \node[draw=black!55,minimum size=1.2cm,inner sep=0pt,
+        fill={\ifx\cc\empty white\else\cc\fi}] at ({#1+\q*1.2},{-\r*1.2}) {};}
+  }
+  % W
+  \foreach \v/\f [count=\i from 0] in {0/white,1/orange!70,1/orange!70,1/orange!70,
+      -1/blue!45,0/white,1/orange!70,-1/blue!45,
+      -1/blue!45,-1/blue!45,0/white,1/orange!70,
+      -1/blue!45,1/orange!70,-1/blue!45,0/white}
+    {\pgfmathtruncatemacro{\r}{int(\i/4)}\pgfmathtruncatemacro{\q}{mod(\i,4)}
+     \node[draw=black!55,minimum size=1.2cm,inner sep=0pt,fill=\f] at ({\q*1.2},{-\r*1.2}) {$\v$};}
+  \node at (1.8,0.95) {$W$};
+  % W^T
+  \foreach \v/\f [count=\i from 0] in {0/white,-1/blue!45,-1/blue!45,-1/blue!45,
+      1/orange!70,0/white,-1/blue!45,1/orange!70,
+      1/orange!70,1/orange!70,0/white,-1/blue!45,
+      1/orange!70,-1/blue!45,1/orange!70,0/white}
+    {\pgfmathtruncatemacro{\r}{int(\i/4)}\pgfmathtruncatemacro{\q}{mod(\i,4)}
+     \node[draw=black!55,minimum size=1.2cm,inner sep=0pt,fill=\f] at ({8.2+\q*1.2},{-\r*1.2}) {$\v$};}
+  \node at (10,0.95) {$W^{\mathsf T}$};
+  % 3I
+  \foreach \i in {0,...,15}
+    {\pgfmathtruncatemacro{\r}{int(\i/4)}\pgfmathtruncatemacro{\q}{mod(\i,4)}
+     \ifnum\r=\q \node[draw=black!55,minimum size=1.2cm,inner sep=0pt,fill=black!75,text=white] at ({16.4+\q*1.2},{-\r*1.2}) {$3$};
+     \else \node[draw=black!55,minimum size=1.2cm,inner sep=0pt] at ({16.4+\q*1.2},{-\r*1.2}) {$0$};\fi}
+  \node at (18.2,0.95) {$3I$};
+  \node at (6.25,-1.8) {\Huge $\times$};
+  \node at (14.45,-1.8) {\Huge $=$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,31 @@
+% Closed-order ladder, orders 4 to 200, one cell per order (paper.md, Section 8).
+% Build: figures/build_figures.sh
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing,calligraphy}
+\begin{document}
+\begin{tikzpicture}[x=0.2735cm,y=0.2735cm,font=\footnotesize]
+  % cell i is order 4i, drawn on [i-1, i]
+  \foreach \a/\b/\c in {1/27/black!12, 28/36/black!28, 37/39/blue!60, 40/40/black!28, 42/42/blue!60, 44/44/blue!60, 48/48/black!28}
+    \foreach \i in {\a,...,\b}{\fill[\c] ({\i-0.95},0) rectangle ({\i-0.05},2.7);}
+  % open orders: white cells with the number of open weights
+  \foreach \i/\k in {41/10, 43/2, 45/76, 46/39, 47/92, 49/17, 50/44}
+    {\draw[black!40,fill=white,thick] ({\i-0.95},0) rectangle ({\i-0.05},2.7);
+     \node[rotate=90,font=\tiny] at ({\i-0.5},1.35) {\k};}
+  % axis labels
+  \foreach \i/\t in {1/4, 10/40, 20/80, 27/108, 36/144, 40/160, 50/200}
+    \node[anchor=north] at ({\i-0.5},-0.4) {\t};
+  % braces
+  \draw[decorate,decoration={calligraphic brace,amplitude=4pt,raise=2pt},thick] (0,2.7) -- (27,2.7)
+    node[midway,above=9pt] {$n\le108$ [MQ26]};
+  \draw[decorate,decoration={calligraphic brace,amplitude=4pt,raise=2pt},thick] (27,2.7) -- (36,2.7)
+    node[midway,above=9pt] {$\le144$ [Per26]};
+  \draw[decorate,decoration={calligraphic brace,amplitude=4pt,raise=2pt},thick] (36,2.7) -- (50,2.7)
+    node[midway,above=13pt] {this paper: 148 to 160, 168, 176};
+  % legend
+  \foreach \x/\c/\t in {0/black!12/{explicit [MQ26]}, 10/black!28/{[Per26] or classical [KS93]}, 25.5/blue!60/{new here}}
+    {\fill[\c] (\x,-4.6) rectangle (\x+0.5,-3.4); \node[anchor=west] at (\x+0.8,-4) {\t};}
+  \draw[black!40] (33.2,-4.6) rectangle (33.7,-3.4);
+  \node[anchor=west] at (34,-4) {open (number of open weights)};
+\end{tikzpicture}
+\end{document}

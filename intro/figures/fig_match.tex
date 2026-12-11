@@ -1,0 +1,17 @@
+% Pair matching (intro.md): pairs (A,B) on the left, pairs (C,D) filed in drawers on the right.
+% Build: figures/build_figures.sh
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[font=\large]
+  \node at (0,4.6) {pairs $(A,B)$};
+  \node at (10,4.6) {pairs $(C,D)$, in drawers};
+  \foreach \t [count=\i from 0] in {{$(2,-1,0,3,\dots)$},{$(1,1,-2,0,\dots)$},{$(0,-3,1,1,\dots)$},{$(-1,2,2,-2,\dots)$}}
+    \node[draw,rounded corners=4pt,fill=orange!55,minimum width=4.2cm,minimum height=0.8cm] (L\i) at (0,{3.6-\i*1.1}) {\t};
+  \foreach \i in {1,...,5}
+    \node[draw,fill=violet!15,minimum width=5.2cm,minimum height=0.8cm,anchor=center] (D\i) at (10,{3.9-(\i-1)*0.9}) {};
+  \node[draw,rounded corners=4pt,fill=violet!35,minimum height=0.6cm] at (10,{3.9-0.9}) {$(-1,-1,2,0,\dots)$};
+  \draw[-{Stealth[length=3mm]},very thick,black!55] (L1.east) -- node[above,sloped,font=\normalsize]{fingerprint points to one drawer} node[below,sloped,font=\normalsize]{values cancel: a weighing matrix} (D2.west);
+\end{tikzpicture}
+\end{document}
