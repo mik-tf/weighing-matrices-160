@@ -22,7 +22,7 @@ header_title: "All Weighing Matrices of Order at Most 160"
 
 **Keywords.** Weighing matrices; Goethals-Seidel array; periodic autocorrelation; cyclotomic cosets; meet-in-the-middle search; Lean 4.
 
-*Version 1.0, 2026-12-11. This work is licensed under CC BY 4.0; the accompanying code is MIT-licensed.*
+*Version 1.0.1, 2026-12-11. This work is licensed under CC BY 4.0; the accompanying code is MIT-licensed.*
 
 # Introduction {#sec.intro}
 
@@ -311,7 +311,7 @@ These negative results are limited. Exhaustive means exhaustive for one symmetry
 
 # Code and data {#sec.code .unnumbered}
 
-The code and data are archived at https://github.com/mik-tf/weighing-matrices-160; the archived DOI is added in version 1.0.1. The witnesses are in `data/gs-witnesses-148-176.txt` (used in the theorem) and `data/gs-witnesses-frontier-164-196.txt` (frontier, checked by script). The exact checker is `code/verify.py`, and `code/frontier_table.py` recomputes Table 3. The search programs are in `code/`, and `code/README.md` gives the usage of each:
+The code and data are archived at https://github.com/mik-tf/weighing-matrices-160 (DOI: 10.5281/zenodo.25106032). The witnesses are in `data/gs-witnesses-148-176.txt` (used in the theorem) and `data/gs-witnesses-frontier-164-196.txt` (frontier, checked by script). The exact checker is `code/verify.py`, and `code/frontier_table.py` recomputes Table 3. The search programs are in `code/`, and `code/README.md` gives the usage of each:
 
 - coset matchers: `gs_orbit_mitm4.c`, `gs_orbit_mitm5.c`;
 - coset tabu search: `gs_orbit_tabu.c`;

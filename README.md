@@ -52,4 +52,6 @@ Claude (Anthropic) and Gemini (Google) were used in December 2026, under the aut
 
 The manuscripts and figures are licensed under CC BY 4.0 (`LICENSE-paper.md`). The code and data are licensed under the MIT License (`LICENSE`).
 
-Version 1.0, 2026-12-11.
+Version 1.0.1, 2026-12-11.
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25106032.svg)](https://doi.org/10.5281/zenodo.25106032)
