@@ -2,7 +2,7 @@
 title: "Matching Halves: Every Weighing Matrix up to Order 160"
 description: "A plain-language companion introduction to All Weighing Matrices of Order at Most 160 via Cyclotomic-Coset Pair Matching."
 author: "Michaël Perreault"
-date: "2026-12-11"
+date: "2026-12-19"
 format: "article"
 mainfont: "Latin Modern Roman"
 mainfontoptions: "SmallCapsFont=Latin Modern Roman Caps"
@@ -22,7 +22,7 @@ header_title: "Matching Halves"
 
 **Keywords.** Weighing matrices; Hadamard conjecture; orders 148, 152 and 156; cyclotomic cosets; matching halves; exact check; Lean.
 
-*Version 1.0, 2026-12-11. This text is licensed under CC BY 4.0.*
+*Version 1.1, 2026-12-19. Archived at doi:10.5281/zenodo.25106032. This text is licensed under CC BY 4.0.*
 
 # Introduction {#sec.intro}
 
@@ -81,7 +81,7 @@ A random search that improves the sequences step by step finds most weights quic
 
 # A pattern under multiplication {#sec.symmetry}
 
-The new idea is to ask for less freedom. The positions $0, 1, \dots, m-1$ of a sequence can be multiplied, not only shifted, if we compute modulo $m$. At $m = 39$, multiplying by 16 three times brings every position back to where it started, so the positions fall into small groups of three, such as $\{1, 16, 22\}$. We ask each sequence to take the same value on every group, up to a fixed sign rule. A sequence of length 39 is then described by 15 numbers instead of 39, and a short calculation shows that its autocorrelation takes only 7 different values instead of 38. The search space shrinks from $3^{39}$ choices per sequence to $3^{15}$, small enough to list completely.
+Building on established orbit-symmetry, sequence-compression, and hash-matching techniques from the literature on Goethals-Seidel arrays and complementary sequences (see Đoković, Golubitsky, and Kotsireas [DGK14] and Đoković and Kotsireas [DK15, DK19]), we ask for less freedom. The positions $0, 1, \dots, m-1$ of a sequence can be multiplied, not only shifted, if we compute modulo $m$. At $m = 39$, multiplying by 16 three times brings every position back to where it started, so the positions fall into small groups of three, such as $\{1, 16, 22\}$. We ask each sequence to take the same value on every group, up to a fixed sign rule. A sequence of length 39 is then described by 15 numbers instead of 39, and a short calculation shows that its autocorrelation takes only 7 different values instead of 38. The search space shrinks from $3^{39}$ choices per sequence to $3^{15}$, small enough to list completely.
 
 # Matching two halves {#sec.match}
 
@@ -110,9 +110,18 @@ The precise statements, the proof that the pattern makes the autocorrelation rep
 # References {#sec.references .unnumbered}
 
 - **[CK07]** R. Craigen and H. Kharaghani, *Orthogonal designs*, in: C. J. Colbourn and J. H. Dinitz (eds.), Handbook of Combinatorial Designs, 2nd ed., Chapman and Hall/CRC, 2007.
+- **[DGK14]** D. Ž. Đoković, O. Golubitsky, and I. S. Kotsireas, *Some new orders of Hadamard and skew-Hadamard matrices*, J. Combin. Des. **22** (2014), 270-277, doi:10.1002/jcd.21358.
+- **[DK15]** D. Ž. Đoković and I. S. Kotsireas, *Compression of periodic complementary sequences and applications*, Des. Codes Cryptogr. **74** (2015), 365-377, doi:10.1007/s10623-013-9862-z.
+- **[DK19]** D. Ž. Đoković and I. S. Kotsireas, *Computational methods for difference families in finite abelian groups*, Spec. Matrices **7** (2019), 127-141, doi:10.1515/spma-2019-0012.
 - **[GS67]** J. M. Goethals and J. J. Seidel, *Orthogonal matrices with zero diagonal*, Canad. J. Math. **19** (1967), 1001-1010, doi:10.4153/CJM-1967-091-8.
 - **[KS93]** C. Koukouvinos and J. Seberry, *Some new weighing matrices using sequences with zero autocorrelation function*, Australas. J. Combin. **8** (1993), 143-152.
 - **[MQ26]** A. Macías-Quintero, *Explicit weighing matrices $W(n,k)$ for all $n \equiv 0 \pmod 4$ with $4 \le n \le 108$, and all $1 \le k \le n$*, preprint, arXiv:2610.33976 (2026).
 - **[MU21]** L. de Moura and S. Ullrich, *The Lean 4 theorem prover and programming language*, in: Automated Deduction, CADE 28, LNCS 12699 (2021), 625-635, doi:10.1007/978-3-030-79876-5_37.
 - **[Per26]** M. Perreault, *All Weighing Matrices of Order at Most 144*, 2026, doi:10.5281/zenodo.25026357.
 - **[Pal33]** R. E. A. C. Paley, *On orthogonal matrices*, J. Math. Phys. **12** (1933), 311-320, doi:10.1002/sapm1933121311.
+
+# Version history {#sec.version-history .unnumbered}
+
+**Version 1.1 (19 December 2026).** Cited Đoković, Golubitsky, and Kotsireas [DGK14] and Đoković and Kotsireas [DK15, DK19] to present the multiplier-orbit reduction and matching step accurately as building on established symmetry and compression techniques, and stamped the Zenodo Concept DOI onto page 1. No mathematical claim changed.
+
+**Version 1.0 (11 December 2026).** Initial public release.

@@ -1,6 +1,6 @@
 {
   "title": "All Weighing Matrices of Order at Most 160 via Cyclotomic-Coset Pair Matching",
-  "version": "1.0.1",
+  "version": "1.1",
   "upload_type": "publication",
   "publication_type": "preprint",
   "related_identifiers": [
@@ -20,7 +20,7 @@
       "scheme": "doi"
     }
   ],
-  "description": "Explicit construction and formal verification showing that a weighing matrix W(n,k) exists for every order n divisible by 4 with n <= 160 and every weight 0 <= k <= n. Orders 148, 152 and 156 are closed with 265 explicit Goethals-Seidel quadruples, a bordered Paley matrix and classical routes; orders 168 and 176 are closed as well with 67 further quadruples. The last 32 weights were found by cyclotomic-coset pair matching: sequences invariant under a small multiplier group have orbit-constant autocorrelation, and pairs are matched exhaustively in a meet-in-the-middle search. All witnesses are certified in exact integer arithmetic and formalized in Lean 4 without Mathlib (core library only, zero sorry, no native_decide, standard axioms only). A status table covers all 1830 weights at orders 164 to 200, of which 280 remain open.",
+  "description": "Explicit construction and formal verification showing that a weighing matrix W(n,k) exists for every order n divisible by 4 with n <= 160 and every weight 0 <= k <= n. Orders 148, 152 and 156 are closed with 265 explicit Goethals-Seidel quadruples, a bordered Paley matrix and classical routes; orders 168 and 176 are closed as well with 67 further quadruples. The last 32 weights were found by cyclotomic-coset pair matching, adapting classical multiplier-orbit, sequence-compression, and hash-matching methods of Djokovic, Golubitsky, and Kotsireas (2014) and Djokovic and Kotsireas (2015, 2018, 2019) to ternary sequences invariant under a small multiplier group and matching pairs exhaustively in a meet-in-the-middle search. All witnesses are certified in exact integer arithmetic and formalized in Lean 4 without Mathlib (core library only, zero sorry, no native_decide, standard axioms only). A status table covers all 1830 weights at orders 164 to 200, of which 280 remain open.",
   "creators": [
     {
       "name": "Perreault, Michaël",

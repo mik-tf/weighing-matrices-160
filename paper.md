@@ -1,8 +1,8 @@
 ---
 title: "All Weighing Matrices of Order at Most 160 via Cyclotomic-Coset Pair Matching"
-description: "We show that a weighing matrix W(n,k) exists for every order n divisible by 4 up to 160 and every weight 0 <= k <= n, and that orders 168 and 176 are closed as well. The new orders 148, 152 and 156 are closed with explicit Goethals-Seidel quadruples found by exhaustive meet-in-the-middle search, and the coverage statement is a theorem of Lean 4 without Mathlib."
+description: "We show that a weighing matrix W(n,k) exists for every order n divisible by 4 up to 160 and every weight 0 <= k <= n, and that orders 168 and 176 are closed as well. The new orders 148, 152 and 156 are closed with explicit Goethals-Seidel quadruples found by adapting classical multiplier-orbit and compression methods to an exhaustive meet-in-the-middle search, and the coverage statement is a theorem of Lean 4 without Mathlib."
 author: "Michaël Perreault"
-date: "2026-12-11"
+date: "2026-12-19"
 format: "article"
 mainfont: "Latin Modern Roman"
 mainfontoptions: "SmallCapsFont=Latin Modern Roman Caps"
@@ -18,11 +18,11 @@ date_footer: "YYYY-MM-DD"
 header_title: "All Weighing Matrices of Order at Most 160"
 ---
 
-**Abstract.** A weighing matrix $W(n,k)$ is an $n \times n$ matrix with entries in $\{0, 1, -1\}$ such that $W W^{\mathsf T} = k I_n$. Building on the closure of all orders $n \equiv 0 \pmod 4$ with $n \le 144$ [Per26], we show that a $W(n,k)$ exists for every such order $n \le 160$ and every weight $0 \le k \le n$, and that the orders 168 and 176 are closed as well. Order 160 follows from [KS93]. The orders 148, 152 and 156 are closed with 265 explicit Goethals-Seidel quadruples of ternary sequences of length $n/4$, one Paley matrix, and direct sums and doublings of smaller weighing matrices; orders 168 and 176 use 67 further quadruples, Kronecker products and a twice skew-doubled Paley matrix. The hardest weights were found by *cyclotomic-coset pair matching*: we require each of the four sequences to be invariant, up to a sign character, under a small subgroup $H$ of the units modulo $n/4$, which makes the periodic autocorrelation constant on orbits of shifts, and we match pairs of sequences in a meet-in-the-middle search keyed on a hash of the few remaining autocorrelation values. This search is exhaustive for the chosen symmetry type and ran on a 32-core CPU where a GPU annealer had stalled. Every witness is checked in exact integer arithmetic, and the coverage of orders 148 to 176 is a theorem of Lean 4, without Mathlib, that depends only on the standard axioms and on two cited hypotheses: the result of [Per26] for $n \le 144$ and [KS93] for $n = 160$. We also report the status of every weight at orders 164 to 200: 307 weights solved by the same methods and 280 still open.
+**Abstract.** A weighing matrix $W(n,k)$ is an $n \times n$ matrix with entries in $\{0, 1, -1\}$ such that $W W^{\mathsf T} = k I_n$. Building on the closure of all orders $n \equiv 0 \pmod 4$ with $n \le 144$ [Per26], we show that a $W(n,k)$ exists for every such order $n \le 160$ and every weight $0 \le k \le n$, and that the orders 168 and 176 are closed as well. Order 160 follows from [KS93]. The orders 148, 152 and 156 are closed with 265 explicit Goethals-Seidel quadruples of ternary sequences of length $n/4$, one Paley matrix, and direct sums and doublings of smaller weighing matrices; orders 168 and 176 use 67 further quadruples, Kronecker products and a twice skew-doubled Paley matrix. The hardest weights were found by *cyclotomic-coset pair matching*, adapting the classical multiplier-orbit, sequence-compression, and hash-matching methods of Đoković, Golubitsky, and Kotsireas [DGK14] and Đoković and Kotsireas [DK15, DK18, DK19] to ternary sequences: we require each of the four sequences to be invariant, up to a sign character, under a small subgroup $H$ of the units modulo $n/4$, which makes the periodic autocorrelation constant on orbits of shifts, and we match pairs of sequences in a meet-in-the-middle search keyed on a hash of the few remaining autocorrelation values. This search is exhaustive for the chosen symmetry type and ran on a 32-core CPU where a GPU annealer had stalled. Every witness is checked in exact integer arithmetic, and the coverage of orders 148 to 176 is a theorem of Lean 4, without Mathlib, that depends only on the standard axioms and on two cited hypotheses: the result of [Per26] for $n \le 144$ and [KS93] for $n = 160$. We also report the status of every weight at orders 164 to 200: 307 weights solved by the same methods and 280 still open.
 
 **Keywords.** Weighing matrices; Goethals-Seidel array; periodic autocorrelation; cyclotomic cosets; meet-in-the-middle search; Lean 4.
 
-*Version 1.0.1, 2026-12-11. This work is licensed under CC BY 4.0; the accompanying code is MIT-licensed.*
+*Version 1.1, 2026-12-19. Archived at doi:10.5281/zenodo.25106032. This work is licensed under CC BY 4.0; the accompanying code is MIT-licensed.*
 
 # Introduction {#sec.intro}
 
@@ -70,7 +70,7 @@ theorem weighing_176 (h : Prior144) :
 ```
 where `Prior144` is the statement of [Per26] (all orders up to 144) and `KS160` is the statement that order 160 is closed. Both are cited hypotheses, not formal proofs: `Prior144` itself rests on [MQ26] for $n \le 108$ and on [KS93] for several orders, and those parts are checked by script in [Per26] but not formalized. Everything else, including the Goethals-Seidel identity, the Paley construction, direct sums, Kronecker products, doubling and skew doubling, and the check of all 339 witness records used, is proved in Lean.
 
-The main difficulty is a small number of weights near the top of each order. A stochastic search on the GPU found most of the quadruples at orders 148 to 156 but stalled on the last 32. These were found by the method of Section [4](#sec.coset), which restricts the search to sequences with a multiplicative symmetry and then pairs half-quadruples exhaustively. The same method closes 168 and 176 and solves 307 weights at orders 164 to 200.
+The main difficulty is a small number of weights near the top of each order. A stochastic search on the GPU found most of the quadruples at orders 148 to 156 but stalled on the last 32. These were found by the method of Section [4](#sec.coset), which adapts classical multiplier-orbit, autocorrelation-compression, and hash-matching techniques for Goethals-Seidel difference families and complementary sequences (Đoković, Golubitsky, and Kotsireas [DGK14]; Đoković and Kotsireas [DK15, DK18, DK19]) to ternary $(H, \chi)$-invariant sequences and pairs half-quadruples exhaustively. The same method closes 168 and 176 and solves 307 weights at orders 164 to 200.
 
 Section [2](#sec.status) describes the status of the orders 148 to 160. Section [3](#sec.gs) recalls the Goethals-Seidel array and the parity obstruction. Section [4](#sec.coset) explains the coset method. Section [5](#sec.results) lists the routes for every order, Section [6](#sec.cost) the search cost, Section [7](#sec.cert) the certification, and Section [8](#sec.frontier) the frontier from 164 to 200.
 
@@ -143,6 +143,8 @@ is a skew $W(2n, 2n-1)$. Starting from Paley $q = 43$ and doubling twice gives $
 # Cyclotomic-coset pair matching {#sec.coset}
 
 The search space for a GS witness at $m = 39$ has $3^{156}$ points. A stochastic search on the sum $E = \sum_{s \ne 0} \big(\sum_X P_X(s)\big)^2$ finds most weights quickly, but near the top of each order the landscape has many shallow local minima, and a GPU annealer stalled on 32 weights at orders 148 to 156. We therefore cut the space down by symmetry.
+
+Restricting Goethals-Seidel base blocks to unions of multiplier-subgroup orbits, compressing periodic autocorrelations, and matching pairs via hashing are established methods in the literature on supplementary difference sets, Hadamard matrices, and complementary sequences. In particular, Đoković, Golubitsky, and Kotsireas [DGK14] combine cyclic Goethals-Seidel supplementary difference sets with hash-based matching, Đoković and Kotsireas [DK15] introduce periodic complementary sequence compression and further develop Goethals-Seidel difference-family and abelian-group compression search algorithms in [DK18, DK19], and Ben-Av, Dula, Goldberger, Kotsireas, and Strassler [BDGKS24] apply partitioned group actions directly to weighing matrices. Our cyclotomic-coset pair matcher is an adaptation of this orbit-compression and hash-matching framework to ternary sequences $X : \mathbb{Z}_m \to \{0, 1, -1\}$ equipped with sign characters $\chi : H \to \{\pm 1\}$.
 
 Let $H \le \mathbb{Z}_m^{\times}$ be a subgroup and let $\chi : H \to \{\pm 1\}$ be a character. Call $X$ *$(H,\chi)$-invariant* if
 $$
@@ -221,7 +223,7 @@ All witnesses are in `data/gs-witnesses-148-176.txt`: 333 GS records (149 at $m 
 
 : Routes by order, with $k = 0$ (the zero matrix) omitted. Every count is checked in Lean.
 
-The Kronecker products at order 168 are $W(6,5) \otimes W(28,a)$ with $k = 5a$, $W(12,a) \otimes W(14,13)$ with $k = 13a$, and $W(4,a) \otimes W(42,41)$ with $k = 41a$, where $W(6,5)$, $W(14,13)$ and $W(42,41)$ are bordered Paley matrices for $q = 5, 13, 41$. At order 176 they are $W(4,3) \otimes W(44,a)$ with $k = 3a$. The ladder of closed orders is shown in Figure 2.
+Table 2 shows that the direct Goethals-Seidel search carries the entire burden at order 148 and the upper half of order 156, whereas the orders divisible by eight rely heavily on doublings, direct sums, and Kronecker products from smaller closed orders. In particular, the Kronecker products at order 168 are $W(6,5) \otimes W(28,a)$ with $k = 5a$, $W(12,a) \otimes W(14,13)$ with $k = 13a$, and $W(4,a) \otimes W(42,41)$ with $k = 41a$, where $W(6,5)$, $W(14,13)$ and $W(42,41)$ are bordered Paley matrices for $q = 5, 13, 41$; at order 176 they are $W(4,3) \otimes W(44,a)$ with $k = 3a$. The resulting ladder of closed orders up to 200 is shown in Figure 2.
 
 ```{=latex}
 \makeatletter\let\wmsavedfps\fps@figure\def\fps@figure{!h}\makeatother
@@ -337,8 +339,13 @@ Claude (Anthropic) and Gemini (Google) were used in December 2026, under the aut
 
 # References {#sec.references .unnumbered}
 
+- **[BDGKS24]** R. Ben-Av, G. Dula, A. Goldberger, I. Kotsireas, and Y. Strassler, *New weighing matrices via partitioned group actions*, Discrete Math. **347** (2024), 113908, doi:10.1016/j.disc.2024.113908.
 - **[CK07]** R. Craigen and H. Kharaghani, *Orthogonal designs*, in: C. J. Colbourn and J. H. Dinitz (eds.), Handbook of Combinatorial Designs, 2nd ed., Chapman and Hall/CRC, 2007.
+- **[DGK14]** D. Ž. Đoković, O. Golubitsky, and I. S. Kotsireas, *Some new orders of Hadamard and skew-Hadamard matrices*, J. Combin. Des. **22** (2014), 270-277, doi:10.1002/jcd.21358.
 - **[Djo10]** D. Z. Djokovic, *On the base sequence conjecture*, preprint, arXiv:1003.1454 (2010).
+- **[DK15]** D. Ž. Đoković and I. S. Kotsireas, *Compression of periodic complementary sequences and applications*, Des. Codes Cryptogr. **74** (2015), 365-377, doi:10.1007/s10623-013-9862-z.
+- **[DK18]** D. Ž. Đoković and I. S. Kotsireas, *Goethals-Seidel difference families with symmetric or skew base blocks*, Math. Comput. Sci. **12** (2018), 373-388, doi:10.1007/s11786-018-0381-1.
+- **[DK19]** D. Ž. Đoković and I. S. Kotsireas, *Computational methods for difference families in finite abelian groups*, Spec. Matrices **7** (2019), 127-141, doi:10.1515/spma-2019-0012.
 - **[GS67]** J. M. Goethals and J. J. Seidel, *Orthogonal matrices with zero diagonal*, Canad. J. Math. **19** (1967), 1001-1010, doi:10.4153/CJM-1967-091-8.
 - **[KS08]** C. Koukouvinos and S. Stylianou, *On skew-Hadamard matrices*, Discrete Math. **308** (2008), 2723-2731, doi:10.1016/j.disc.2006.06.037.
 - **[KS93]** C. Koukouvinos and J. Seberry, *Some new weighing matrices using sequences with zero autocorrelation function*, Australas. J. Combin. **8** (1993), 143-152, https://ajc-new.maths.uq.edu.au/pdf/8/ocr-ajc-v8-p143.pdf.
@@ -348,3 +355,11 @@ Claude (Anthropic) and Gemini (Google) were used in December 2026, under the aut
 - **[Pal33]** R. E. A. C. Paley, *On orthogonal matrices*, J. Math. Phys. **12** (1933), 311-320, doi:10.1002/sapm1933121311.
 - **[Tur74]** R. J. Turyn, *Hadamard matrices, Baumert-Hall units, four-symbol sequences, pulse compression, and surface wave encodings*, J. Combin. Theory Ser. A **16** (1974), 313-333, doi:10.1016/0097-3165(74)90056-9.
 - **[WMdb]** *Online database of weighing matrices*, https://cargo.wlu.ca/AWM/LengthByWeight.html (accessed 11 December 2026).
+
+# Version history {#sec.version-history .unnumbered}
+
+**Version 1.1 (19 December 2026).** Added citations to Đoković, Golubitsky, and Kotsireas [DGK14], Đoković and Kotsireas [DK15, DK18, DK19], and Ben-Av, Dula, Goldberger, Kotsireas, and Strassler [BDGKS24] on multiplier-orbit reductions, sequence compression, hash-based matching, and partitioned group actions for Goethals-Seidel difference families and weighing matrices. Reframed the $(H, \chi)$-invariant autocorrelation compression and meet-in-the-middle search in the Abstract, Introduction, Section 4, and companion introduction explicitly as an adaptation of these classical orbit and compression methods. Stamped the Zenodo Concept DOI (`10.5281/zenodo.25106032`) onto page 1 of both PDFs and verified display-element layout. No theorem, witness record, Lean proof, or frontier count changed.
+
+**Version 1.0.1 (11 December 2026).** Added the Zenodo Concept DOI (`10.5281/zenodo.25106032`) to the manuscript, metadata, and repository records.
+
+**Version 1.0 (11 December 2026).** Initial public release.

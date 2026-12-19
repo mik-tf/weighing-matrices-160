@@ -9,7 +9,7 @@ This paper continues *All Weighing Matrices of Order at Most 144* (https://doi.o
 - **All weighing matrices up to order 160:** a $W(n,k)$ exists for every $n \equiv 0 \pmod 4$ with $n \le 160$ and every $0 \le k \le n$ (`WM.weighing_le_160` in `lean/WM/Coverage.lean`). The orders up to 144 are the previous paper and order 160 is Koukouvinos and Seberry (1993, Theorem 3); both enter Lean as cited hypotheses.
 - **Orders 148, 152 and 156:** closed with 265 explicit Goethals-Seidel quadruples (148 at order 148, 37 at order 152, 80 at order 156), one bordered Paley matrix ($q = 151$), doublings of $W(76,\cdot)$ and direct sums $W(76,k) \oplus W(80,k)$.
 - **Orders 168 and 176:** closed with 67 further quadruples, Kronecker products and a twice skew-doubled Paley matrix (`WM.weighing_168`, `WM.weighing_176`).
-- **Cyclotomic-coset pair matching:** each of the four sequences is required to be invariant, up to a sign character, under a small multiplicative subgroup modulo $n/4$, which makes the autocorrelation constant on orbits of shifts; pairs are then matched exhaustively in a meet-in-the-middle search. This found the last 32 weights at orders 148 to 156, where a GPU annealer had stalled.
+- **Cyclotomic-coset pair matching:** adapting classical multiplier-orbit, sequence-compression, and hash-matching methods (Đoković, Golubitsky, and Kotsireas 2014; Đoković and Kotsireas 2015, 2018, 2019) to ternary sequences, each of the four sequences is required to be invariant, up to a sign character, under a small multiplicative subgroup modulo $n/4$, which makes the autocorrelation constant on orbits of shifts; pairs are then matched exhaustively in a meet-in-the-middle search. This found the last 32 weights at orders 148 to 156, where a GPU annealer had stalled.
 - **Frontier 164 to 200:** of 1830 weights, 1243 follow from classical constructions, 307 are solved here and 280 remain open (`code/frontier_table.py` recomputes the table and states the classical rules).
 - **Lean 4 without Mathlib:** core library only (v4.36.0), no `sorry`, no `native_decide`; all three theorems depend only on `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -52,6 +52,6 @@ Claude (Anthropic) and Gemini (Google) were used in December 2026, under the aut
 
 The manuscripts and figures are licensed under CC BY 4.0 (`LICENSE-paper.md`). The code and data are licensed under the MIT License (`LICENSE`).
 
-Version 1.0.1, 2026-12-11.
+Version 1.1, 2026-12-19.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25106032.svg)](https://doi.org/10.5281/zenodo.25106032)
